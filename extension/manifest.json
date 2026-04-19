@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Pattern Detector",
+  "version": "1.0",
+  "description": "Real-time warning for dark patterns and psychological manipulation",
+  "icons": {
+    "128": "icon.png"
+},
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dark Pattern Detector"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:5000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
